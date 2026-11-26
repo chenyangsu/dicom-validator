@@ -5,6 +5,8 @@ The released versions correspond to PyPi releases.
 ## Unreleased
 
 ### Fixes
+* Empty DICOM elements (such as zero-length strings, person names, or empty
+  sequences) no longer satisfy non-empty tag conditions.
 * Error totals correctly count accumulated module errors across repeated updates.
 * File validation restores the caller's pydicom reading validation mode after
   dataset validation and result handling, including when either raises an error.

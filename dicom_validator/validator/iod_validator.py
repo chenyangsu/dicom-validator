@@ -6,7 +6,7 @@ from typing import Any, cast
 from pydicom import DataElement, Dataset, Sequence, config
 from pydicom.multival import MultiValue
 from pydicom.tag import BaseTag, Tag
-from pydicom.valuerep import VR, validate_value
+from pydicom.valuerep import VR, PersonName, validate_value
 
 from dicom_validator.spec_reader.condition import (
     ConditionOperator,
@@ -587,7 +587,11 @@ class IODValidator:
             if tag_value is None:
                 return False
             if operator == ConditionOperator.NotEmpty:
-                return True
+                return not data_element.is_empty and (
+                    bool(tag_value)
+                    if isinstance(tag_value, (Sequence, str, bytes, PersonName))
+                    else True
+                )
             return self._tag_matches(tag_value, operator, condition["values"])
         return False
 
